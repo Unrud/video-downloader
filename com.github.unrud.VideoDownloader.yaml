@@ -1,0 +1,152 @@
+app-id: com.github.unrud.VideoDownloader
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: video-downloader
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=wayland
+  - --filesystem=xdg-download/VideoDownloader:create
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /man
+  - /share/doc
+  - /share/gtk-doc
+  - /share/man
+  - /share/pkgconfig
+  - '*.la'
+  - '*.a'
+modules:
+  - name: pyxattr
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-build-isolation --prefix=/app .
+    sources:
+      - type: archive
+        url: https://github.com/iustin/pyxattr/archive/refs/tags/v0.8.1.tar.gz
+        sha256: ce7ef783e751b96610a6eb32fc49a89340b5dc575fbe15054ce7935ebaf49edb
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/iustin/pyxattr/releases/latest
+          version-query: .tag_name
+          url-query: '"https://github.com/iustin/pyxattr/archive/refs/tags/" + $version + ".tar.gz"'
+
+  - name: mutagen
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-build-isolation --prefix=/app .
+    sources:
+      - type: archive
+        url: https://github.com/quodlibet/mutagen/archive/refs/tags/release-1.48.1.tar.gz
+        sha256: 779f18015af1b28af59bd80c6292aa8151ca7e5fe6a36e17a394dda515981a5e
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/quodlibet/mutagen/releases/latest
+          version-query: .tag_name
+          url-query: '"https://github.com/quodlibet/mutagen/archive/refs/tags/" + $version + ".tar.gz"'
+
+  - name: pycryptodomex
+    buildsystem: simple
+    build-commands:
+      - touch .separate_namespace
+      - pip3 install --no-build-isolation --prefix=/app .
+    sources:
+      - type: archive
+        url: https://github.com/Legrandin/pycryptodome/archive/refs/tags/v4.6.0.tar.gz
+        sha256: dc006756df7271d6138030e91dcc720a7d37b918cad7242bf986a08f9e671e80
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/Legrandin/pycryptodome/tags
+          version-query: '[.[].name | select(test("^v?[0-9.]+$"))] | sort_by(sub("^v"; "") | split(".") | map(tonumber))[-1]'
+          url-query: '"https://github.com/Legrandin/pycryptodome/archive/refs/tags/" + $version + ".tar.gz"'
+
+  - name: websockets
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-build-isolation --prefix=/app .
+    sources:
+      - type: archive
+        url: https://github.com/aaugustin/websockets/archive/refs/tags/17.4.tar.gz
+        sha256: 80563c93e613e1ef6b579de346b405019be300b73c22f8dae7cfc79067492ddf
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/aaugustin/websockets/tags
+          version-query: '[.[].name | select(test("^v?[0-9.]+$"))] | sort_by(sub("^v"; "") | split(".") | map(tonumber))[-1]'
+          url-query: '"https://github.com/aaugustin/websockets/archive/refs/tags/" + $version + ".tar.gz"'
+
+  - name: brotli
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-build-isolation --prefix=/app .
+    sources:
+      - type: archive
+        url: https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz
+        sha256: 98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/google/brotli/releases/latest
+          version-query: .tag_name
+          url-query: '"https://github.com/google/brotli/archive/refs/tags/" + $version + ".tar.gz"'
+
+  - name: deno
+    buildsystem: simple
+    build-commands:
+      - install -Dt /app/bin deno
+    sources:
+      - type: archive
+        url: https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip
+        sha256: e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609
+        only-arches:
+          - x86_64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/denoland/deno/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "deno-x86_64-unknown-linux-gnu.zip").browser_download_url
+      - type: archive
+        url: https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip
+        sha256: d49596c20b9788cf8f5d8ddf644103d4bde56ed239753f0bdb92ba9361d51905
+        only-arches:
+          - aarch64
+        x-checker-data:
+          type: json
+          url: https://api.github.com/repos/denoland/deno/releases/latest
+          version-query: .tag_name
+          url-query: .assets[] | select(.name == "deno-aarch64-unknown-linux-gnu.zip").browser_download_url
+
+  - name: yt-dlp-ejs
+    buildsystem: simple
+    build-commands:
+      - pip3 install --prefix=/app "$(echo *.whl)"
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/e3/bd/520769863744b669440a924271a6159ddd82ad5ae26b4ac4d4b69e9f8d44/yt_dlp_ejs-0.8.0-py3-none-any.whl
+        sha256: 79300e5fca7f937a1eeede11f0456862c1b41107ce1d726871e0207424f4bdb4
+        x-checker-data:
+          type: pypi
+          name: yt-dlp-ejs
+          packagetype: bdist_wheel
+
+  - name: yt-dlp
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-dependencies --prefix=/app "$(echo *.whl)[default]"
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/30/1e/f4bf64ca733135e609696c6df77a6c22c6d4909b6e293e4563ae51ea335c/yt_dlp-2026.11.23-py3-none-any.whl
+        sha256: e9188e0c559905f7ee05acc1ba0b6fb3f310e7565bf6dea5f62b5300e0775e35
+        x-checker-data:
+          type: pypi
+          name: yt-dlp
+          packagetype: bdist_wheel
+
+  - name: video-downloader
+    buildsystem: meson
+    builddir: true
+    sources:
+      - type: git
+        path: .
