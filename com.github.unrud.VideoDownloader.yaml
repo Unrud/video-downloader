@@ -27,8 +27,8 @@ modules:
       - pip3 install --no-build-isolation --prefix=/app .
     sources:
       - type: archive
-        url: https://github.com/iustin/pyxattr/archive/refs/tags/v0.8.1.tar.gz
-        sha256: ce7ef783e751b96610a6eb32fc49a89340b5dc575fbe15054ce7935ebaf49edb
+        url: https://github.com/iustin/pyxattr/archive/refs/tags/v0.8.2.tar.gz
+        sha256: fcdc9383b785340348c26755102fec2445fda03d12e2f6a135a5d9e538453728
         x-checker-data:
           type: json
           url: https://api.github.com/repos/iustin/pyxattr/releases/latest
@@ -56,8 +56,8 @@ modules:
       - pip3 install --no-build-isolation --prefix=/app .
     sources:
       - type: archive
-        url: https://github.com/Legrandin/pycryptodome/archive/refs/tags/v4.6.0.tar.gz
-        sha256: dc006756df7271d6138030e91dcc720a7d37b918cad7242bf986a08f9e671e80
+        url: https://github.com/Legrandin/pycryptodome/archive/refs/tags/v4.7.0.tar.gz
+        sha256: 281cf4b1e4de663e21030f6156a18c180c8b8706b8d1bdd45381b3d97e9332c4
         x-checker-data:
           type: json
           url: https://api.github.com/repos/Legrandin/pycryptodome/tags
@@ -124,8 +124,8 @@ modules:
       - pip3 install --prefix=/app "$(echo *.whl)"
     sources:
       - type: file
-        url: https://files.pythonhosted.org/packages/e3/bd/520769863744b669440a924271a6159ddd82ad5ae26b4ac4d4b69e9f8d44/yt_dlp_ejs-0.8.0-py3-none-any.whl
-        sha256: 79300e5fca7f937a1eeede11f0456862c1b41107ce1d726871e0207424f4bdb4
+        url: https://files.pythonhosted.org/packages/96/5b/283da7401a1450e3da44781dc95c6877ffb66769094e4cccf2a3f5443a66/yt_dlp_ejs-0.9.0-py3-none-any.whl
+        sha256: 26645e3c6ef8cf9fe1ecd99fbbc56c4e2571ee00d0e405bf042b8ceeed55659b
         x-checker-data:
           type: pypi
           name: yt-dlp-ejs
@@ -137,8 +137,8 @@ modules:
       - pip3 install --no-dependencies --prefix=/app "$(echo *.whl)[default]"
     sources:
       - type: file
-        url: https://files.pythonhosted.org/packages/30/1e/f4bf64ca733135e609696c6df77a6c22c6d4909b6e293e4563ae51ea335c/yt_dlp-2026.11.23-py3-none-any.whl
-        sha256: e9188e0c559905f7ee05acc1ba0b6fb3f310e7565bf6dea5f62b5300e0775e35
+        url: https://files.pythonhosted.org/packages/0c/76/fe095c284a3f5e2e58d13e3df86a9b0469685e1807472d23a3e8891b7ded/yt_dlp-2026.12.6-py3-none-any.whl
+        sha256: 68889fa4cd4a5fc89487cd0c53bb7e33ec1ec8213df249604a6a6bb7adde1992
         x-checker-data:
           type: pypi
           name: yt-dlp
