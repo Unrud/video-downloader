@@ -42,8 +42,8 @@ parts:
   deno:
     plugin: dump
     source:
-      - on amd64: https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip
-      - on arm64: https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip
+      - on amd64: https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.zip
+      - on arm64: https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-unknown-linux-gnu.zip
     source-type: zip
     override-build: |
       install -Dt "${CRAFT_PART_INSTALL}/usr/bin" deno
@@ -54,7 +54,7 @@ parts:
     source: .
     source-type: git
     python-packages:
-      - pyxattr==0.8.2
+      - pyxattr==0.9.0
       - yt-dlp[default]==2026.12.6
     stage-snaps:
       - ffmpeg-2404/latest/stable

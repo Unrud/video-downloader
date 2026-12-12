@@ -27,8 +27,8 @@ modules:
       - pip3 install --no-build-isolation --prefix=/app .
     sources:
       - type: archive
-        url: https://github.com/iustin/pyxattr/archive/refs/tags/v0.8.2.tar.gz
-        sha256: fcdc9383b785340348c26755102fec2445fda03d12e2f6a135a5d9e538453728
+        url: https://github.com/iustin/pyxattr/archive/refs/tags/v0.9.0.tar.gz
+        sha256: de6525a35ce0e11016741c9472614f1df0cc1e34c3eb2c01f31a3b0b14d92446
         x-checker-data:
           type: json
           url: https://api.github.com/repos/iustin/pyxattr/releases/latest
@@ -98,8 +98,8 @@ modules:
       - install -Dt /app/bin deno
     sources:
       - type: archive
-        url: https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip
-        sha256: e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609
+        url: https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.zip
+        sha256: 96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909
         only-arches:
           - x86_64
         x-checker-data:
@@ -108,8 +108,8 @@ modules:
           version-query: .tag_name
           url-query: .assets[] | select(.name == "deno-x86_64-unknown-linux-gnu.zip").browser_download_url
       - type: archive
-        url: https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip
-        sha256: d49596c20b9788cf8f5d8ddf644103d4bde56ed239753f0bdb92ba9361d51905
+        url: https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-unknown-linux-gnu.zip
+        sha256: 038787cef2029b4c8260abfea17bbfd7b7af2d62e023d4d629d0006848c36df1
         only-arches:
           - aarch64
         x-checker-data:
