@@ -56,8 +56,8 @@ modules:
       - pip3 install --no-build-isolation --prefix=/app .
     sources:
       - type: archive
-        url: https://github.com/Legrandin/pycryptodome/archive/refs/tags/v4.7.0.tar.gz
-        sha256: 281cf4b1e4de663e21030f6156a18c180c8b8706b8d1bdd45381b3d97e9332c4
+        url: https://github.com/Legrandin/pycryptodome/archive/refs/tags/v4.8.0.tar.gz
+        sha256: 40bf26ceb4009dd98ffa64b49d78799010b108714b7187adde2bac5c0fce4d51
         x-checker-data:
           type: json
           url: https://api.github.com/repos/Legrandin/pycryptodome/tags
@@ -137,8 +137,8 @@ modules:
       - pip3 install --no-dependencies --prefix=/app "$(echo *.whl)[default]"
     sources:
       - type: file
-        url: https://files.pythonhosted.org/packages/0c/76/fe095c284a3f5e2e58d13e3df86a9b0469685e1807472d23a3e8891b7ded/yt_dlp-2026.12.6-py3-none-any.whl
-        sha256: 68889fa4cd4a5fc89487cd0c53bb7e33ec1ec8213df249604a6a6bb7adde1992
+        url: https://files.pythonhosted.org/packages/c8/b0/648ddb4e9c0a03af66f85e363f8034def1ca281c48e73118238e00676299/yt_dlp-2026.12.12-py3-none-any.whl
+        sha256: 76b13e5485f34841bf10807be1103bb9d8e0551c0aef9aedbfd0e8eb69d9d974
         x-checker-data:
           type: pypi
           name: yt-dlp
