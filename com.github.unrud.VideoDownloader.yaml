@@ -56,8 +56,8 @@ modules:
       - pip3 install --no-build-isolation --prefix=/app .
     sources:
       - type: archive
-        url: https://github.com/Legrandin/pycryptodome/archive/refs/tags/v4.8.0.tar.gz
-        sha256: 40bf26ceb4009dd98ffa64b49d78799010b108714b7187adde2bac5c0fce4d51
+        url: https://github.com/Legrandin/pycryptodome/archive/refs/tags/v4.8.1.tar.gz
+        sha256: 5f5cc6f3466a970cf89f980aaab8fd5055ab933c9c10b4ce03e75a117cde7a67
         x-checker-data:
           type: json
           url: https://api.github.com/repos/Legrandin/pycryptodome/tags
@@ -98,8 +98,8 @@ modules:
       - install -Dt /app/bin deno
     sources:
       - type: archive
-        url: https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.zip
-        sha256: 96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909
+        url: https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.zip
+        sha256: 8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63
         only-arches:
           - x86_64
         x-checker-data:
@@ -108,8 +108,8 @@ modules:
           version-query: .tag_name
           url-query: .assets[] | select(.name == "deno-x86_64-unknown-linux-gnu.zip").browser_download_url
       - type: archive
-        url: https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-unknown-linux-gnu.zip
-        sha256: 038787cef2029b4c8260abfea17bbfd7b7af2d62e023d4d629d0006848c36df1
+        url: https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-unknown-linux-gnu.zip
+        sha256: 1bd35139f9c0834e9b79d251584109cbe645954262f6378de313dae527d98e2c
         only-arches:
           - aarch64
         x-checker-data:
